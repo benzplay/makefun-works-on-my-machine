@@ -11,6 +11,8 @@ to be archaeology, and the double-click, timed at 9:04 a.m. in
 front of the one person who must never see it fail.
 Revision after the gate test: measured 154 of 200 characters
 locally, entry.txt matched exactly, so the line ships as written.
+Second revision: FEATURE_FLAG=please stays — every engineer has
+set exactly that value and told absolutely no one.
 """
 
 import os
