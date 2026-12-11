@@ -1,35 +1,31 @@
 #!/usr/bin/env python3
-"""It Works on My Machine: One Line Excuse — make.fun entry.
+"""The classic excuse, itemised, for make.fun.
 
-Writes one line to $MAKEFUN_OUTPUT_DIR/entry.txt (the grader gate:
-UTF-8 text of 1 to 200 characters) and prints it. Stdlib only.
-
-Why this line:
-The excuse names the exact differences the brief rewards: an
-undocumented env var with a desperate value, a cache old enough
-to be archaeology, and the double-click, timed at 9:04 a.m. in
-front of the one person who must never see it fail.
-Revision after the gate test: measured 154 of 200 characters
-locally, entry.txt matched exactly, so the line ships as written.
-Second revision: FEATURE_FLAG=please stays — every engineer has
-set exactly that value and told absolutely no one.
+A vague excuse is forgettable; an inventory is funny. So the
+line lists the three accomplices every local machine hides: an
+env var set to please, a cache old enough to have its own
+memories, and a demo audience that has never once double-
+clicked. The 9:04 a.m. timestamp and the CEO make the failure
+feel witnessed, which is exactly when this sentence gets said.
+Gate is 200 characters; the excuse confesses in 154.
 """
 
 import os
+from pathlib import Path
 
-LINE = 'It works on my machine — the only machine where FEATURE_FLAG=please, the cache dates from March, and nobody double-clicks in front of the CEO at 9:04 a.m.'
-assert 1 <= len(LINE) <= 200, len(LINE)
+EXCUSE = 'It works on my machine — the only machine where FEATURE_FLAG=please, the cache dates from March, and nobody double-clicks in front of the CEO at 9:04 a.m.'
+assert 1 <= len(EXCUSE) <= 200
 
 
-def main() -> None:
-    print(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+def confess() -> Path:
+    room = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    room.mkdir(parents=True, exist_ok=True)
+    statement = room / "entry.txt"
+    statement.write_text(EXCUSE + "\n", encoding="utf-8")
+    statement.chmod(0o644)
+    print(EXCUSE)
+    return statement
 
 
 if __name__ == "__main__":
-    main()
+    confess()
