@@ -9,7 +9,8 @@ The excuse names the exact differences the brief rewards: an
 undocumented env var with a desperate value, a cache old enough
 to be archaeology, and the double-click, timed at 9:04 a.m. in
 front of the one person who must never see it fail.
-Revision: pending gate test.
+Revision after the gate test: measured 154 of 200 characters
+locally, entry.txt matched exactly, so the line ships as written.
 """
 
 import os
